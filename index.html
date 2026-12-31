@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siti Jamilah | Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50:  '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .skill-badge {
+      transition: all 0.25s ease;
+    }
+    .skill-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Animated Blob */
+    @keyframes blob {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      33%  { transform: translate(40px, -60px) scale(1.15); }
+      66%  { transform: translate(-30px, 30px) scale(0.9); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+    .animate-blob {
+      animation: blob 14s infinite ease-in-out;
+    }
+
+    /* ===== CINEMATIC PORTFOLIO INTRO ===== */
+    #intro {
+      position: fixed; inset: 0; z-index: 100;
+      display: grid; place-items: center; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 45%, #172f55 0%, #0a1628 55%, #050b16 100%);
+      text-align: center;
+      transition: transform 1s cubic-bezier(.76,0,.24,1), opacity .8s ease, visibility .8s;
+    }
+    #intro::before, #intro::after {
+      content: ""; position: absolute; width: min(70vw, 620px); aspect-ratio: 1;
+      border: 1px solid rgba(96,165,250,.17); border-radius: 50%;
+      animation: orbit 18s linear infinite; pointer-events: none;
+    }
+    #intro::after { width: min(48vw, 420px); animation-duration: 13s; animation-direction: reverse; border-color: rgba(34,211,238,.16); }
+    #intro .intro-content { position: relative; z-index: 2; padding: 2rem; }
+    #intro .eyebrow { color: #7dd3fc; letter-spacing: .35em; text-transform: uppercase; font-size: .68rem; font-weight: 600; opacity: 0; animation: rise .7s .25s forwards; }
+    #intro .name { margin: .7rem 0 .2rem; font-family: 'Great Vibes', cursive; font-size: clamp(4rem, 14vw, 8rem); line-height: 1.2; color: #fff; text-shadow: 0 8px 40px rgba(59,130,246,.25); }
+    #intro .word { display: inline-block; opacity: 0; animation: nameIn 1s cubic-bezier(.2,.8,.2,1) forwards; }
+    #intro .word:last-child { color: #60a5fa; }
+    #intro .subtitle { margin-top: .65rem; color: #cbd5e1; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; opacity: 0; animation: rise .7s 1.15s forwards; }
+    #intro .intro-rule { width: 0; height: 2px; margin: 1.5rem auto 0; background: linear-gradient(90deg, transparent, #60a5fa, #22d3ee, transparent); animation: ruleIn 1s 1.35s ease forwards; }
+    #intro .skip-intro { margin-top: 2rem; color: #94a3b8; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; opacity: 0; animation: rise .6s 1.55s forwards; }
+    #intro .skip-intro span { color: #e2e8f0; border-bottom: 1px solid #60a5fa; padding-bottom: 4px; }
+    #intro.skip { transform: translateY(-100%); opacity: 0; visibility: hidden; pointer-events: none; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes nameIn { from { opacity: 0; transform: translateY(35px) scale(.96); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    @keyframes ruleIn { to { width: min(230px, 55vw); } }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+
+    #home .flex-shrink-0, #home .md\:text-left > * { opacity: 0; animation: rise .8s forwards; }
+    #home .flex-shrink-0 { animation-delay: .5s; }
+    #home .md\:text-left > :nth-child(1) { animation-delay: .4s; }
+    #home .md\:text-left > :nth-child(2) { animation-delay: .55s; }
+    #home .md\:text-left > :nth-child(3) { animation-delay: .7s; }
+    #home .md\:text-left > :nth-child(4) { animation-delay: .85s; }
+    #home .md\:text-left > :nth-child(5) { animation-delay: 1s; }
+    @media (prefers-reduced-motion: reduce) {
+      #intro::before, #intro::after { animation: none; }
+      #intro { transition: opacity .8s ease, visibility .8s; }
+      #intro.skip { transform: none; }
+      @keyframes nameIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+    }
+    /* Animasi halaman depan baru mulai setelah opening tertutup */
+    #intro:not(.skip) ~ #home .flex-shrink-0, #intro:not(.skip) ~ #home .md\:text-left > * { animation: none; }
+  </style>
+</head>
+
+<body class="bg-[#0a1628] text-slate-200 font-body antialiased relative overflow-x-hidden">
+
+  <!-- ===== OPENING (klik untuk melewati) ===== -->
+  <div id="intro" aria-label="Welcome to Siti Jamilah's portfolio">
+    <div class="intro-content">
+      <p class="eyebrow">Welcome to my portfolio</p>
+      <div class="name">
+        <span class="word" style="animation-delay:.55s">Siti</span>
+        <span class="word" style="animation-delay:.8s">Jamilah</span>
+      </div>
+      <p class="subtitle">Educator · Administrator</p>
+      <div class="intro-rule"></div>
+      <p class="skip-intro">Click anywhere to <span>explore portfolio</span></p>
+    </div>
+  </div>
+
+
+  <!-- ===== ANIMATED SHAPES ===== -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute w-80 h-80 bg-blue-600/20 rounded-full blur-3xl animate-blob" style="top: 8%; left: 5%; animation-delay: 0s;"></div>
+    <div class="absolute w-[28rem] h-[28rem] bg-indigo-500/15 rounded-full blur-3xl animate-blob" style="top: 35%; right: 0%; animation-delay: 2s;"></div>
+    <div class="absolute w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl animate-blob" style="bottom: 20%; left: 15%; animation-delay: 4s;"></div>
+    <div class="absolute w-64 h-64 bg-blue-400/15 rounded-full blur-3xl animate-blob" style="top: 55%; left: 45%; animation-delay: 1s;"></div>
+    <div class="absolute w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl animate-blob" style="bottom: 0%; right: 20%; animation-delay: 3s;"></div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a1628]/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#home" class="text-xl font-heading font-bold text-white tracking-tight">
+          Siti <span class="text-blue-400">Jamilah</span>
+        </a>
+        <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+          <a href="#about" class="text-slate-300 hover:text-blue-400 transition">About</a>
+          <a href="#experience" class="text-slate-300 hover:text-blue-400 transition">Experience</a>
+          <a href="#skills" class="text-slate-300 hover:text-blue-400 transition">Skills</a>
+          <a href="#certificates" class="text-slate-300 hover:text-blue-400 transition">Certificates</a>
+          <a href="#contact" class="px-5 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-500 transition font-medium">Contact</a>
+        </div>
+        <button id="menuBtn" class="md:hidden p-2 rounded-lg text-blue-300 hover:bg-white/10">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0d1b2a] border-t border-white/10">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#about" class="block py-2 text-slate-300 hover:text-blue-400">About</a>
+        <a href="#experience" class="block py-2 text-slate-300 hover:text-blue-400">Experience</a>
+        <a href="#skills" class="block py-2 text-slate-300 hover:text-blue-400">Skills</a>
+        <a href="#certificates" class="block py-2 text-slate-300 hover:text-blue-400">Certificates</a>
+        <a href="#contact" class="block py-2 text-blue-400 font-medium">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="relative z-10 pt-28 pb-20 md:pt-36 md:pb-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row-reverse md:justify-between items-center gap-12 md:gap-16">
+        
+        <!-- Foto Profil: pakai PNG transparan (tanpa background) -->
+        <div class="flex-shrink-0 md:flex-1 md:relative md:self-stretch">
+          <img
+            src="foto-profil.png"
+            alt="Siti Jamilah"
+            class="w-72 h-auto drop-shadow-2xl md:absolute md:bottom-0 md:left-0 md:w-full md:h-full md:object-contain md:object-bottom"
+            id="profilePhoto"
+          />
+        </div>
+
+        <div class="text-center md:text-left md:flex-1">
+          <p class="text-blue-400 font-medium mb-3 tracking-widest uppercase text-sm">Hello, I'm</p>
+          <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4 leading-tight">
+            Siti Jamilah
+          </h1>
+          <p class="text-lg md:text-xl text-slate-300 mb-6 max-w-xl">
+            <span class="text-blue-300 font-semibold">Elementary School Teacher</span> ·
+            <span class="text-blue-300 font-semibold">Education &amp; Office Administration</span>
+          </p>
+          <p class="text-slate-400 mb-8 max-w-lg leading-relaxed">
+            Elementary School Teacher Education graduate from Nusa Putra University (GPA 3.95/4.00) with classroom teaching experience and hands-on administration skills,
+            including data entry, official correspondence, and document management.
+          </p>
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+            <a href="#contact" class="px-7 py-3.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-500 transition shadow-lg shadow-blue-900/40">
+              Contact Me
+            </a>
+            <a href="#experience" class="px-7 py-3.5 rounded-full border border-blue-500/50 text-blue-300 font-medium hover:bg-blue-500/10 transition">
+              View Experience
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="relative z-10 py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-white">About Me</h2>
+        <div class="w-20 h-1 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 items-start">
+        <div class="space-y-5 text-slate-300 leading-relaxed">
+          <p>
+            I am an Elementary School Teacher Education graduate from <strong class="text-blue-300">Nusa Putra University</strong> with a <strong>GPA of 3.95/4.00</strong>, bringing together classroom teaching experience and strong administrative skills. My interests include digital learning, teaching children, and educational and office administration.
+          </p>
+          <p>
+            I have taught at public elementary schools, an integrated Islamic elementary school, and as a volunteer teacher. I have also completed an internship at an educational institution and served as a secretary in student and youth organizations, where I handled correspondence, proposals, and document archiving.
+          </p>
+          <p>
+            Active in organizations, training programs, and certifications throughout my studies, I work well in a team, learn from my mistakes, and continue to grow in leadership, administration, and teaching. I am ready to contribute these skills to a school or organization.
+          </p>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-7 border border-white/10">
+          <h3 class="font-heading font-semibold text-blue-300 mb-5 text-lg">Education</h3>
+          <div class="space-y-6">
+            <div role="button" tabindex="0" aria-haspopup="dialog" data-school="nusa-putra" data-name="Nusa Putra University" class="edu-item cursor-pointer rounded-xl p-3 -mx-3 hover:bg-white/10 transition">
+              <p class="font-medium text-white">Nusa Putra University – Sukabumi</p>
+              <p class="text-sm text-slate-400 mt-1">Elementary School Teacher Education | Social Concentration</p>
+              <p class="text-sm text-blue-400 mt-1">2022 – 2026 · GPA 3.95 / 4.00</p>
+              <p class="text-xs font-medium text-blue-300 mt-2">View documents &amp; photos →</p>
+            </div>
+            <div class="border-t border-white/10 pt-3">
+            <div role="button" tabindex="0" aria-haspopup="dialog" data-school="bina-mandiri" data-name="Bina Mandiri 2 Vocational High School" class="edu-item cursor-pointer rounded-xl p-3 -mx-3 hover:bg-white/10 transition">
+              <p class="font-medium text-white">Bina Mandiri 2 Vocational High School</p>
+              <p class="text-sm text-slate-400 mt-1">Department of Office Automation and Governance</p>
+              <p class="text-sm text-blue-400 mt-1">2019 – 2022 · Final Score 90.60</p>
+              <p class="text-xs font-medium text-blue-300 mt-2">View documents &amp; photos →</p>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience" class="relative z-10 py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-white">Experience & Projects</h2>
+        <div class="w-20 h-1 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+        <p class="mt-4 text-slate-400 max-w-2xl mx-auto">My work, internship, and organizational experience.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- SDN 01 Karang Tengah -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="sdn-karang-tengah" data-name="SDN 01 Karang Tengah" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 bg-blue-500/20 px-3 py-1 rounded-full">Teacher</span>
+            <span class="text-xs text-slate-500">Jan – Dec 2026</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">SDN 01 Karang Tengah</h3>
+          <p class="text-sm text-slate-400 mb-3">Teacher – Class 2C</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Teaching with a Deep Learning (Pembelajaran Mendalam) approach</li>
+            <li>Using classroom technology, including projectors and Interactive Flat Panels (IFP)</li>
+            <li>Scouting extracurricular training</li>
+            <li>Educational administration</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- SDIT At-takwin -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="sdit-at-takwin" data-name="SDIT At-takwin" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 bg-blue-500/20 px-3 py-1 rounded-full">Internship</span>
+            <span class="text-xs text-slate-500">Aug – Dec 2025</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">SDIT At-takwin</h3>
+          <p class="text-sm text-slate-400 mb-3">Internship</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Teaching and learning activities</li>
+            <li>Religious mentoring activities</li>
+            <li>Scouting extracurricular training</li>
+            <li>Co-curricular activities</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- BBPMP -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="bbpmp-jabar" data-name="BBPMP Provinsi Jawa Barat" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 bg-blue-500/20 px-3 py-1 rounded-full">Internship</span>
+            <span class="text-xs text-slate-500">Mar – Jul 2025</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">BBPMP Provinsi Jawa Barat</h3>
+          <p class="text-sm text-slate-400 mb-3">Internship</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Analysis & recapitulation of Education Report Card data</li>
+            <li>Socialization and webinars</li>
+            <li>Elementary School Community Service</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- SDN Cisaat Gadis -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="sdn-cisaat-gadis" data-name="SDN Cisaat Gadis" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 bg-blue-500/20 px-3 py-1 rounded-full">Field Practice</span>
+            <span class="text-xs text-slate-500">Jul – Sep 2024</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">SDN Cisaat Gadis</h3>
+          <p class="text-sm text-slate-400 mb-3">Field Experience Practices</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Creating teaching modules and student worksheets</li>
+            <li>Teaching grades 1, 2, 3, and 5</li>
+            <li>Training for Scout Competition</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- Rumah Sandar -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="rumah-sandar" data-name="Rumah Sandar IV" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 bg-blue-500/20 px-3 py-1 rounded-full">Volunteer</span>
+            <span class="text-xs text-slate-500">Nov 2022 – Mar 2023</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">Rumah Sandar IV</h3>
+          <p class="text-sm text-slate-400 mb-3">Teaching Division</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Creating teaching modules and student worksheets</li>
+            <li>Teaching elementary level students</li>
+            <li>Creating teaching materials</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- Balai Pelatihan Kerja -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="blk-sukabumi" data-name="Balai Pelatihan Kerja Kab. Sukabumi" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 bg-blue-500/20 px-3 py-1 rounded-full">Admin</span>
+            <span class="text-xs text-slate-500">Nov – Dec 2020</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">Balai Pelatihan Kerja Kab. Sukabumi</h3>
+          <p class="text-sm text-slate-400 mb-3">Industrial Work Practice</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Inputting training participant data</li>
+            <li>Filing incoming and outgoing letters</li>
+            <li>Disposing of outdated documents</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- Jabar Bergerak -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="jabar-bergerak" data-name="Jabar Bergerak Zillenials" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full">Organization</span>
+            <span class="text-xs text-slate-500">2024 – 2025</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">Jabar Bergerak Zillenials</h3>
+          <p class="text-sm text-slate-400 mb-3">Secretary 2 · Kab. Sukabumi</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Drafted proposals for youth empowerment programs</li>
+            <li>Managed official correspondence</li>
+            <li>Archived important documents & reports</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- BEM -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="bem-nusa-putra" data-name="BEM Nusa Putra University" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full">Organization</span>
+            <span class="text-xs text-slate-500">2023 – 2024</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">BEM Nusa Putra University</h3>
+          <p class="text-sm text-slate-400 mb-3">Social Ministry Staff</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Organized wellness program & counseling</li>
+            <li>Executed tree-planting event for environmental awareness</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- Organisasi Santri -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="raudhatul-irfan" data-name="Raudhatul Irfan Student Organization" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full">Organization</span>
+            <span class="text-xs text-slate-500">2023 – 2024</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">Raudhatul Irfan Student Organization</h3>
+          <p class="text-sm text-slate-400 mb-3">Secretary</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Compile and submit proposals for student activities</li>
+            <li>Compose official letters (invitation, permission, request)</li>
+            <li>Manage student administration & document archiving</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- HIMA PGSD -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="hima-pgsd" data-name="HIMA PGSD Nusa Putra" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full">Organization</span>
+            <span class="text-xs text-slate-500">2023 – 2024</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">HIMA PGSD Nusa Putra</h3>
+          <p class="text-sm text-slate-400 mb-3">Cadre Staff · Chief Executive PMMD</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Successfully organized Campus Orientation (PMMD) event</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- Jurnalis Nuansa -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="jurnalis-nuansa" data-name="Jurnalis Nuansa" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full">Organization</span>
+            <span class="text-xs text-slate-500">2023</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">Jurnalis Nuansa</h3>
+          <p class="text-sm text-slate-400 mb-3">Scriptwriter</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Successfully scripted content for various publications</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+        <!-- OSBINDA -->
+        <div role="button" tabindex="0" aria-haspopup="dialog" data-folder="osbinda" data-name="OSBINDA – FOKSI REG-V – FOJB 5" class="exp-item flex flex-col cursor-pointer bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 hover:bg-white/10 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full">Organization</span>
+            <span class="text-xs text-slate-500">2019 – 2022</span>
+          </div>
+          <h3 class="font-heading font-bold text-white text-lg mb-1">OSBINDA – FOKSI REG-V – FOJB 5</h3>
+          <p class="text-sm text-slate-400 mb-3">Communication Staff</p>
+          <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Document events through photos and videos</li>
+            <li>Create graphic designs for promotion & social media</li>
+          </ul>
+          <p class="text-xs font-medium text-blue-300 mt-auto pt-4">View documents &amp; photos →</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="relative z-10 py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-white">My Skills</h2>
+        <div class="w-20 h-1 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 md:gap-4">
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Teaching</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Administration</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Microsoft Office</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Graphic Design</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Content Writer</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Teamwork</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Time Management</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">English (Intermediate)</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Indonesian Communication</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Data Entry</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Public Speaking</span>
+        <span class="skill-badge px-5 py-2.5 rounded-full bg-blue-500/15 text-blue-200 font-medium text-sm border border-blue-500/30">Document Management</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATES ===== -->
+  <section id="certificates" class="relative z-10 py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="font-heading text-3xl md:text-4xl font-bold text-white">Certificates & Training</h2>
+        <div class="w-20 h-1 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+        <p class="mt-3 text-slate-400 text-sm">Click a certificate title to open the file</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Training NextGen Educator Program -->
+        <a href="certificates/Training NextGen Educator Program.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">Training NextGen Educator Program</p>
+            <p class="text-xs text-slate-500 mt-1">2025</p>
+          </div>
+        </a>
+
+        <!-- JAPAN COURSE -->
+        <a href="certificates/JAPAN COURSE.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">Japan Online Course</p>
+            <p class="text-xs text-slate-500 mt-1">2025</p>
+          </div>
+        </a>
+
+        <!-- Basic Sign Language -->
+        <a href="certificates/Basic Sign Language Training & Test.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">Basic Sign Language Training & Test</p>
+            <p class="text-xs text-slate-500 mt-1">2024</p>
+          </div>
+        </a>
+
+        <!-- Multimedia Training -->
+        <a href="certificates/Multimedia Training – BLKK.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">Multimedia Training – BLKK Yayasan Raudhatul Irfan</p>
+            <p class="text-xs text-slate-500 mt-1">2024</p>
+          </div>
+        </a>
+
+        <!-- English Score -->
+        <a href="certificates/English Score British Council – B2.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">English Score British Council – B2 (472)</p>
+            <p class="text-xs text-slate-500 mt-1">2025</p>
+          </div>
+        </a>
+
+        <!-- Public Speaking -->
+        <a href="certificates/Public Speaking.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">Public Speaking – Novice Level</p>
+            <p class="text-xs text-slate-500 mt-1">2025</p>
+          </div>
+        </a>
+
+        <!-- Skills Training in Karawitan -->
+        <a href="certificates/Skills Training in Karawitan.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">Skills Training in the Field of Karawitan</p>
+            <p class="text-xs text-slate-500 mt-1">2026</p>
+          </div>
+        </a>
+
+        <!-- TPA (Academic Potential Test) -->
+        <a href="certificates/TPA.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">Academic Potential Test – 494.83</p>
+            <p class="text-xs text-slate-500 mt-1">2025</p>
+          </div>
+        </a>
+
+        <!-- Basic Advance Course -->
+        <a href="certificates/Basic Advance Course.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">Scout Basic Advanced Course (KMD)</p>
+            <p class="text-xs text-slate-500 mt-1">2026</p>
+          </div>
+        </a>
+
+        <!-- WOSM Safe from Harm -->
+        <a href="certificates/WOSM Safe from Harm Course.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">WOSM Safe from Harm Course</p>
+            <p class="text-xs text-slate-500 mt-1">2024</p>
+          </div>
+        </a>
+
+        <!-- Interpersonal Training -->
+        <a href="certificates/Interpersonal Training of the World.pdf" target="_blank" 
+           class="bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 hover:border-blue-500/40 flex items-start gap-3 transition group">
+          <div class="w-2 h-2 mt-2 rounded-full bg-blue-400 flex-shrink-0 group-hover:scale-125 transition"></div>
+          <div>
+            <p class="font-medium text-white group-hover:text-blue-300 transition">Interpersonal Training of the World PPI Skills</p>
+            <p class="text-xs text-slate-500 mt-1">2024</p>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Achievements -->
+      <div class="mt-16">
+        <h3 class="font-heading text-xl font-bold text-white text-center mb-8">Achievements</h3>
+        <div class="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+          <div class="bg-blue-500/10 rounded-xl p-5 border border-blue-500/20 text-center">
+            <p class="font-medium text-blue-200">2nd Place – Poetry Reading Competition</p>
+            <p class="text-xs text-slate-500 mt-1">School Level</p>
+          </div>
+          <div class="bg-blue-500/10 rounded-xl p-5 border border-blue-500/20 text-center">
+            <p class="font-medium text-blue-200">1st Place – Blogspot Writing Guidance</p>
+            <p class="text-xs text-slate-500 mt-1">Nusa Putra University</p>
+          </div>
+          <div class="bg-blue-500/10 rounded-xl p-5 border border-blue-500/20 text-center">
+            <p class="font-medium text-blue-200">General Champion – Regional Rover Scout</p>
+            <p class="text-xs text-slate-500 mt-1">Regional Level</p>
+          </div>
+          <div class="bg-blue-500/10 rounded-xl p-5 border border-blue-500/20 text-center">
+            <p class="font-medium text-blue-200">General Champion – Gerilya 2022</p>
+            <p class="text-xs text-slate-500 mt-1">2022</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="relative z-10 py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mb-4">Let's Connect</h2>
+      <p class="text-slate-400 mb-12 max-w-xl mx-auto">
+        Interested in collaborating or discussing job opportunities? Feel free to reach out through the contacts below.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto text-left">
+        <!-- Email -->
+        <a href="mailto:sitijamilah10kosongmei@gmail.com?subject=Hello%20Siti%20Jamilah%20-%20From%20Your%20Portfolio%20Website" 
+           class="flex items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 transition">
+          <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm text-slate-400">Email</p>
+            <p class="font-medium text-white text-sm break-words">sitijamilah10kosongmei<wbr>@gmail.com</p>
+          </div>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/628888997682" target="_blank" 
+           class="flex items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 transition">
+          <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm text-slate-400">WhatsApp / Phone</p>
+            <p class="font-medium text-white">+62 888-8997-682</p>
+          </div>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/siti-jamilah10m23" target="_blank" 
+           class="flex items-center gap-4 bg-white/5 hover:bg-white/10 rounded-xl p-5 border border-white/10 transition">
+          <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm text-slate-400">LinkedIn</p>
+            <p class="font-medium text-white">siti-jamilah10m23</p>
+          </div>
+        </a>
+
+        <!-- Location -->
+        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-5 border border-white/10">
+          <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm text-slate-400">Location</p>
+            <p class="font-medium text-white">Nagrak, Sukabumi, West Java</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="relative z-10 border-t border-white/10 py-8 text-center text-sm text-slate-500">
+    <p>© 2027 Siti Jamilah, S.Pd.</p>
+  </footer>
+
+  <!-- ===== EDUCATION POPUP ===== -->
+  <dialog id="eduDialog" aria-labelledby="eduTitle" class="m-auto w-[min(92vw,56rem)] max-h-[88vh] overflow-y-auto rounded-2xl bg-[#0d1b2a] text-slate-200 border border-white/10 p-0 backdrop:bg-black/70">
+    <div class="p-6 md:p-8">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h3 id="eduTitle" class="font-heading text-2xl font-bold text-white">Education Documents</h3>
+        <button id="eduClose" type="button" aria-label="Close" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-xl">×</button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <a id="eduIjazah" href="#" target="_blank" class="rounded-xl p-5 bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-white/10 transition">
+          <p class="font-medium text-white">Diploma (Ijazah)</p>
+          <p class="text-xs text-blue-400 mt-1">Open PDF →</p>
+        </a>
+        <a id="eduTranskrip" href="#" target="_blank" class="rounded-xl p-5 bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-white/10 transition">
+          <p class="font-medium text-white">Academic Transcript</p>
+          <p class="text-xs text-blue-400 mt-1">Open PDF →</p>
+        </a>
+      </div>
+      <h4 class="font-heading font-semibold text-blue-300 mt-8 mb-4">Photos</h4>
+      <div id="eduPhotos" class="grid grid-cols-2 md:grid-cols-3 gap-3">
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== EXPERIENCE POPUP ===== -->
+  <dialog id="expDialog" aria-labelledby="expTitle" class="m-auto w-[min(92vw,56rem)] max-h-[88vh] overflow-y-auto rounded-2xl bg-[#0d1b2a] text-slate-200 border border-white/10 p-0 backdrop:bg-black/70">
+    <div class="p-6 md:p-8">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h3 id="expTitle" class="font-heading text-2xl font-bold text-white">Experience Documents</h3>
+        <button id="expClose" type="button" aria-label="Close" class="w-10 h-10 flex-shrink-0 rounded-full bg-white/10 hover:bg-white/20 text-xl">×</button>
+      </div>
+      <div id="expGallery" class="grid grid-cols-2 gap-3"></div>
+      <p id="expEmpty" class="hidden text-center text-slate-400 py-8">Documentation is not available yet.</p>
+    </div>
+  </dialog>
+
+  <!-- Mobile Menu Script -->
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+    // Intro selesai otomatis; klik/tap di mana saja untuk melewati
+    const intro = document.getElementById('intro');
+    const closeIntro = () => intro.classList.add('skip');
+    intro.addEventListener('click', closeIntro);
+    window.setTimeout(closeIntro, 4200);
+
+    // Isi galeri foto (foto-1.jpg s.d. foto-6.jpg) untuk popup
+    const fillPhotos = (gridId, dir) => {
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = '';
+      for (let i = 1; i <= 6; i++) {
+        const file = 'foto-' + i + '.jpg';
+        grid.insertAdjacentHTML('beforeend',
+          '<a href="' + dir + file + '" target="_blank" class="relative aspect-[4/3] rounded-xl overflow-hidden bg-white/5 border border-white/10">' +
+          '<span class="absolute inset-0 flex items-center justify-center text-sm text-slate-500">' + file + '</span>' +
+          '<img src="' + dir + file + '" alt="Photo ' + i + '" class="relative w-full h-full object-cover hover:scale-105 transition" onerror="this.remove()"></a>');
+      }
+    };
+
+    // Popup Education
+    const eduDialog = document.getElementById('eduDialog');
+    const openEdu = item => {
+      const dir = 'education/' + item.dataset.school + '/';
+      document.getElementById('eduTitle').textContent = item.dataset.name;
+      document.getElementById('eduIjazah').href = dir + 'ijazah.pdf';
+      document.getElementById('eduTranskrip').href = dir + 'transkrip.pdf';
+      fillPhotos('eduPhotos', dir);
+      eduDialog.showModal();
+    };
+    document.querySelectorAll('.edu-item').forEach(item => {
+      item.addEventListener('click', () => openEdu(item));
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEdu(item); }
+      });
+    });
+    document.getElementById('eduClose').addEventListener('click', () => eduDialog.close());
+    eduDialog.addEventListener('click', e => { if (e.target === eduDialog) eduDialog.close(); });
+
+    // Popup Experience & Projects
+    const expDialog = document.getElementById('expDialog');
+    const openExp = item => {
+      const dir = 'experience/' + item.dataset.folder + '/';
+      document.getElementById('expTitle').textContent = item.dataset.name;
+      const gallery = document.getElementById('expGallery');
+      const empty = document.getElementById('expEmpty');
+      gallery.innerHTML = '';
+      empty.classList.add('hidden');
+      // Grid 4 kotak (2x2): sertifikat dan 3 foto.
+      // File yang tidak ada otomatis disembunyikan.
+      ['sertifikat', 'foto-1', 'foto-2', 'foto-3'].forEach(name => {
+        const isCert = name === 'sertifikat';
+        const link = document.createElement('a');
+        link.href = dir + name + '.jpg';
+        link.target = '_blank';
+        link.className = 'aspect-[4/3] rounded-xl overflow-hidden bg-white/5 border border-white/10';
+        const img = document.createElement('img');
+        img.alt = (isCert ? 'Certificate – ' : 'Documentation – ') + item.dataset.name;
+        img.className = 'w-full h-full ' + (isCert ? 'object-contain' : 'object-cover');
+        img.onerror = () => {
+          link.remove();
+          if (!gallery.children.length) empty.classList.remove('hidden');
+        };
+        img.src = link.href;
+        link.appendChild(img);
+        gallery.appendChild(link);
+      });
+      expDialog.showModal();
+    };
+    document.querySelectorAll('.exp-item').forEach(item => {
+      item.addEventListener('click', () => openExp(item));
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openExp(item); }
+      });
+    });
+    document.getElementById('expClose').addEventListener('click', () => expDialog.close());
+    expDialog.addEventListener('click', e => { if (e.target === expDialog) expDialog.close(); });
+  </script>
+</body>
+</html>
